@@ -79,7 +79,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 .hero-title{font-family:"Archivo","Arial Narrow",sans-serif;font-weight:800;letter-spacing:-.065em;font-variation-settings:"wdth" 125,"wght" 800}
 .hero-title .hero-letter{font-family:inherit;font-variation-settings:"wdth" var(--letter-width,125),"wght" 800;transition:none}
 .section-heading h2,.about-heading h2,.support-copy h2,.contact h2{clip-path:inset(105% 0 0 0);transition:clip-path 1s cubic-bezier(.16,1,.3,1)}
-.is-revealed .section-heading h2,.is-revealed.about-heading h2,.is-revealed.about-heading h2,.is-revealed.support-copy h2,.is-revealed.contact h2{clip-path:inset(0 0 0 0)}
+.section-heading.is-revealed h2,.about-heading.is-revealed h2,.support-copy.is-revealed h2,.contact.is-revealed h2{clip-path:inset(0 0 0 0)}
 .project h3{transition:letter-spacing .55s cubic-bezier(.2,.7,.2,1)}
 .project.is-revealed h3{letter-spacing:-.085em}
 .text-link{position:relative}
