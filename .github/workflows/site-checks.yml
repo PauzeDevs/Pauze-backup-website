@@ -1,0 +1,63 @@
+name: Site checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate static site
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check JavaScript syntax
+        run: |
+          node --check script.js
+          node --check pauze-editorial.js
+          node --check arcade.js
+
+      - name: Check homepage structure and local assets
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFileSync, existsSync } from 'node:fs';
+          import { resolve } from 'node:path';
+
+          const html = readFileSync('index.html', 'utf8');
+          const ids = [...html.matchAll(/\\bid=["']([^"']+)["']/g)].map((match) => match[1]);
+          const duplicates = ids.filter((id, index) => ids.indexOf(id) !== index);
+          const anchors = [...html.matchAll(/\\bhref=["']#([^"']+)["']/g)].map((match) => match[1]);
+          const missingAnchors = [...new Set(anchors.filter((id) => !ids.includes(id)))];
+
+          const assets = [
+            ...[...html.matchAll(/<link[^>]+href=["']([^"']+\\.css(?:\\?[^"']*)?)["']/g)].map((match) => match[1]),
+            ...[...html.matchAll(/<script[^>]+src=["']([^"']+\\.js(?:\\?[^"']*)?)["']/g)].map((match) => match[1]),
+            '/arcade.js'
+          ].filter((asset) => !/^https?:\\/\\//i.test(asset));
+
+          const missingAssets = assets.filter((asset) => {
+            const pathname = asset.split(/[?#]/, 1)[0].replace(/^\\//, '');
+            return !existsSync(resolve(pathname));
+          });
+
+          const requiredIds = ['work', 'about', 'arcade', 'build-log', 'activity', 'web-development', 'support', 'contact'];
+          const missingSections = requiredIds.filter((id) => !ids.includes(id));
+
+          if (duplicates.length || missingAnchors.length || missingAssets.length || missingSections.length) {
+            console.error({ duplicates, missingAnchors, missingAssets, missingSections });
+            process.exit(1);
+          }
+
+          console.log(`Validated ${ids.length} unique IDs, ${anchors.length} in-page links, and ${assets.length} local assets.`);
+          NODE
