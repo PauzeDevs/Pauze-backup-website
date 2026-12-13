@@ -58,3 +58,18 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 .work,.about-section,.arcade-section,.build-log,.activity-section,.support-section,.contact{padding-block:76px}.section-heading h2,.about-heading h2,.contact h2,.support-copy h2{font-size:clamp(48px,13vw,76px)}.section-note{font-size:14px}.project{padding:24px 0 27px}.project-copy{grid-template-columns:1fr;row-gap:11px}.project-meta,.project h3,.project-copy>p,.project-tags,.text-link{grid-column:1}.project h3{margin-top:0;font-size:clamp(32px,9vw,46px)}.project-copy>p{margin-top:0;font-size:14px}.project-meta{font-size:8px}.project-tags{gap:6px 12px}.project-tags span+span::before{margin-right:12px}
 .about-section{grid-template-columns:1fr;gap:20px}.about-content{padding-top:0}.about-facts{grid-template-columns:1fr;gap:12px}.about-facts div{grid-template-columns:110px 1fr;align-items:baseline}.skills-strip{grid-template-columns:1fr;gap:14px}.activity-grid{grid-template-columns:1fr;gap:0}.support-section{grid-template-columns:1fr;gap:35px}.contact-bottom{align-items:flex-start;flex-direction:column}.contact-hub{grid-template-columns:1fr;margin-top:38px}.site-footer{align-items:flex-start}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}[data-reveal],.project,.about-heading,.about-content,.skills-strip,.build-note,.presence-card,.support-copy,.support-panel,.contact-bottom,.contact-hub{opacity:1;transform:none}}
+
+
+/* The PAUZE wordmark is the pinned scroll scene: compressed at centre, then opened edge-to-edge. */
+.visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.hero{height:180svh;min-height:0;display:block;padding:0;position:relative}
+.hero-overline{position:absolute;top:24px;right:0;left:0;width:100%;padding-bottom:15px}
+.hero-stage{position:sticky;top:82px;height:calc(100svh - 82px);min-height:480px;padding:0}
+.hero-index{margin:0 0 26px}
+.hero-title{position:relative;display:block;width:100%;height:clamp(76px,22vw,310px);font-size:clamp(76px,22vw,310px);line-height:.9;letter-spacing:-.08em;overflow:visible}
+.hero-title .hero-letter{position:absolute;top:0;left:0;display:block;width:max-content;margin:0;will-change:transform;transform:translate3d(var(--letter-x,0px),0,0)}
+.hero-description{margin-top:42px}
+.hero-foot{position:absolute;right:0;bottom:24px;left:0;width:100%;padding-top:17px}
+@media(max-width:850px){.hero{height:165svh}.hero-stage{top:72px;height:calc(100svh - 72px)}.hero-title{height:clamp(76px,22vw,190px);font-size:clamp(76px,22vw,190px)}}
+@media(max-width:680px){.hero{height:155svh;min-height:0}.hero-stage{top:66px;height:calc(100svh - 66px);min-height:440px}.hero-title{height:clamp(72px,22vw,150px);font-size:clamp(72px,22vw,150px)}.hero-index{font-size:8px}.hero-description{margin-top:30px}.hero-foot{bottom:20px}}
+@media(prefers-reduced-motion:reduce){.hero{height:auto;min-height:calc(100svh - 66px);padding-block:24px}.hero-overline,.hero-foot{position:static}.hero-stage{position:static;height:auto;min-height:calc(80svh - 66px);padding:50px 0}.hero-title{height:1em}.hero-title .hero-letter{position:static;display:inline-block;transform:none!important;margin-right:.02em}}
