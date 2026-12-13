@@ -87,3 +87,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 .text-link:hover::after{transform:scaleX(1)}
 @media(max-width:680px){.hero-title{font-size:clamp(72px,22vw,150px)}}
 @media(prefers-reduced-motion:reduce){.section-heading h2,.about-heading h2,.support-copy h2,.contact h2{clip-path:none!important}.project h3{letter-spacing:inherit}}
+
+@media(max-width:680px){
+  html:not(.editorial-js) .menu-toggle{display:none}
+  html:not(.editorial-js) .mobile-nav-panel{position:static;grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:10px 0 14px;border:0;background:transparent}
+}
