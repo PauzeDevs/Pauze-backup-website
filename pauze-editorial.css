@@ -224,7 +224,7 @@ body{background:#ece8dc;color:#17376f}
   background:inherit;
   pointer-events:none;
   clip-path:polygon(0 0,100% 0,100% 64%,92% 72%,84% 65%,76% 78%,68% 66%,60% 75%,52% 63%,44% 79%,36% 65%,28% 75%,20% 64%,12% 73%,5% 66%,0 70%);
-  animation:chapter-edge-boil .72s steps(5,end) infinite alternate;
+  animation:chapter-edge-boil 1s steps(24,end) infinite alternate;
 }
 @keyframes chapter-edge-boil{
   0%{clip-path:polygon(0 0,100% 0,100% 67%,92% 72%,84% 63%,76% 77%,68% 65%,60% 74%,52% 63%,44% 78%,36% 64%,28% 74%,20% 64%,12% 72%,5% 66%,0 70%)}
