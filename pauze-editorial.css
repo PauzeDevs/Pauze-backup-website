@@ -450,3 +450,87 @@ body{background:#ece8dc;color:#17376f}
   .webdev-service-card{padding:22px}
   .webdev-service-symbol{margin:20px 0 16px}
 }
+
+
+/* Hard reset legacy dark/glass treatment inside the light website-development chapter. */
+.webdev-section{
+  color-scheme:light!important;
+  margin:0!important;
+  padding:clamp(76px,10vw,130px) 0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:#ece8dc!important;
+  background-image:none!important;
+  box-shadow:none!important;
+  filter:none!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
+.webdev-section .webdev-service-card,
+.webdev-section .webdev-estimator,
+.webdev-section .webdev-process>div{
+  border:1px solid rgba(23,55,111,.22)!important;
+  border-radius:0!important;
+  background:#ece8dc!important;
+  background-image:none!important;
+  box-shadow:none!important;
+  filter:none!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
+.webdev-section .webdev-service-card{
+  color:#17376f!important;
+}
+.webdev-section .webdev-service-card:hover{
+  background:#e5e0d3!important;
+  box-shadow:none!important;
+}
+.webdev-section .webdev-estimator{
+  background:#e5e0d3!important;
+  color:#17376f!important;
+}
+.webdev-section .webdev-estimator *,
+.webdev-section .webdev-process *{
+  text-shadow:none!important;
+  box-shadow:none!important;
+}
+.webdev-section .webdev-estimator-form select,
+.webdev-section .webdev-estimator-form input:not([type=checkbox]){
+  appearance:auto;
+  border:1px solid rgba(23,55,111,.28)!important;
+  border-radius:0!important;
+  background:#ece8dc!important;
+  background-image:none!important;
+  color:#17376f!important;
+  box-shadow:none!important;
+}
+.webdev-section .webdev-check{
+  border-color:rgba(23,55,111,.2)!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+.webdev-section .webdev-check strong,
+.webdev-section .webdev-check b,
+.webdev-section .webdev-estimator-copy h3,
+.webdev-section .webdev-estimate-output output{
+  color:#17376f!important;
+}
+.webdev-section .webdev-check small,
+.webdev-section .webdev-estimator-copy p,
+.webdev-section .webdev-estimate-summary,
+.webdev-section .webdev-estimate-note,
+.webdev-section .webdev-estimate-label{
+  color:#52678a!important;
+}
+.webdev-section .webdev-process{
+  background:transparent!important;
+  box-shadow:none!important;
+}
+.webdev-section .webdev-process>div{
+  background:transparent!important;
+}
+@media(max-width:680px){
+  .webdev-section{padding:76px 0!important}
+  .webdev-section .webdev-service-card,
+  .webdev-section .webdev-estimator{padding:22px 18px!important}
+}
