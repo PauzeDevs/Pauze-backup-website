@@ -51,23 +51,62 @@
     targets.forEach(target => target.classList.add("is-revealed"));
   }
 
-  let frame = 0;
   const hero = document.querySelector(".hero");
+  const title = document.querySelector(".hero-title");
+  const letters = title ? [...title.querySelectorAll(".hero-letter")] : [];
+  let startPositions = [];
+  let endPositions = [];
+  let frame = 0;
+
+  const clamp = value => Math.max(0,Math.min(1,value));
+  const easeInOut = value => value < .5 ? 2*value*value : 1-Math.pow(-2*value+2,2)/2;
+
+  const measureWord = () => {
+    if (!title || !letters.length) return;
+    const width = title.clientWidth;
+    const letterWidths = letters.map(letter => letter.getBoundingClientRect().width);
+    const totalLetters = letterWidths.reduce((sum,value) => sum+value,0);
+    const gap = letters.length > 1 ? Math.max(0,(width-totalLetters)/(letters.length-1)) : 0;
+    let cursor = 0;
+    endPositions = letterWidths.map(letterWidth => {
+      const position = cursor;
+      cursor += letterWidth+gap;
+      return position;
+    });
+    const first = endPositions[0];
+    const last = endPositions[endPositions.length-1];
+    const centre = (first+last)/2;
+    startPositions = endPositions.map(position => centre+(position-centre)*.62);
+    updateScroll();
+  };
+
   const updateScroll = () => {
     frame = 0;
     const max = Math.max(1,document.documentElement.scrollHeight-window.innerHeight);
     const y = Math.max(0,window.scrollY);
     document.documentElement.style.setProperty("--page-progress",String(Math.min(1,y/max)));
-    if (hero && !reduceMotion) {
-      const amount = Math.min(1,y/Math.max(1,hero.offsetHeight));
-      hero.style.setProperty("--hero-shift",(-amount*28)+"px");
-      hero.style.setProperty("--hero-scale",String(1-amount*.035));
+
+    if (hero && title && letters.length && startPositions.length === letters.length) {
+      const range = Math.max(1,hero.offsetHeight-window.innerHeight);
+      const progress = reduceMotion ? 1 : clamp((y-hero.offsetTop)/range);
+      letters.forEach((letter,index) => {
+        const distanceFromCentre = Math.abs(index-(letters.length-1)/2);
+        const lag = distanceFromCentre*.055;
+        const local = clamp((progress-lag)/(1-lag));
+        const eased = easeInOut(local);
+        const x = startPositions[index]+(endPositions[index]-startPositions[index])*eased;
+        letter.style.setProperty("--letter-x",x+"px");
+      });
     }
   };
+
   const onScroll = () => { if (!frame) frame = window.requestAnimationFrame(updateScroll); };
   window.addEventListener("scroll",onScroll,{passive:true});
-  window.addEventListener("resize",onScroll,{passive:true});
-  updateScroll();
+  window.addEventListener("resize",measureWord,{passive:true});
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureWord);
+  else window.requestAnimationFrame(measureWord);
+  window.addEventListener("load",measureWord,{once:true});
+
   navLinks.forEach(link => link.addEventListener("click",() => {
     if (!header || !header.classList.contains("is-menu-open")) return;
     header.classList.remove("is-menu-open");
