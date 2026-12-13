@@ -26,7 +26,7 @@
   <div class="nav-side nav-left"><nav class="nav-cluster" aria-label="Main navigation, first group">
     <a href="#work">Projects</a><a href="#about">About</a><a href="#build-log">Build log</a><a href="#activity">Live</a>
   </nav></div>
-  <a class="wordmark" href="#top" aria-label="PAUZE home">PAUZE</a>
+  <a class="wordmark" href="#top" aria-label="PAUZE home"><img src="assets/pauze-wordmark.svg?v=1" alt="PAUZE" width="180" height="45"></a>
   <div class="nav-side nav-right"><nav class="nav-cluster" aria-label="Main navigation, second group">
     <a href="#arcade">Arcade</a><a href="#web-development">Websites</a><a href="#support">Support</a><a href="#contact">Contact</a>
   </nav></div>
@@ -46,7 +46,7 @@
   <div class="hero-foot"><span>WEB / ANDROID / AUTOMATION</span><span>SCROLL TO EXPLORE ↓</span><a href="mailto:githubpauze@gmail.com">githubpauze@gmail.com ↗</a></div>
 </section>
 
-    <section class="work section-wrap" id="work">
+    <section class="work section-wrap chapter-section" id="work" data-theme="cream">
       <div class="section-heading" data-reveal><div><p class="section-index">01 / SELECTED WORK</p><h2>My<br>projects<span class="accent-dot">.</span></h2></div><p class="section-note">Projects from PauzeDevs, including Pauze Weather, Pauze Pulse, Pauze Control, and open-source experiments.</p></div>
       <div class="project-grid">
         <article class="project project-featured" id="project-weather" data-world-project="weather" data-reveal>
@@ -65,7 +65,7 @@
       </div>
     </section>
 
-    <section class="about-section section-wrap" id="about">
+    <section class="about-section section-wrap chapter-section" id="about" data-theme="blue">
       <div class="about-heading" data-reveal><p class="section-index">02 / THE PERSON BEHIND THE PIXELS</p><h2>Web, Android<br>& <span>developer tools.</span></h2></div>
       <div class="about-content" data-reveal><p class="about-lead">I’m Pauze, an independent developer working across web, Android, and Discord projects.</p><p>My work includes websites, Android apps, Discord bots, automation, and developer utilities. I build and maintain projects through PauzeDevs.</p><div class="about-facts"><div><span>01 / FOCUS</span><strong>Software & tools</strong></div><div><span>02 / APPROACH</span><strong>Build, test, improve</strong></div><div><span>03 / CURRENTLY</span><strong>Learning in public</strong></div></div></div>
       <div class="skills-strip" data-reveal><span>THE TOOLKIT</span><div class="skill-list">
@@ -80,7 +80,7 @@
       </div></div>
     </section>
 
-    <section class="arcade-section section-wrap" id="arcade" data-reveal>
+    <section class="arcade-section section-wrap chapter-section" id="arcade" data-reveal data-theme="cream">
       <div class="section-heading"><div><p class="section-index">03 / TAKE A BREAK</p><h2>Press play<span class="accent-dot">.</span></h2></div><p class="section-note">Six playable browser games. Choose one, start a run, and your personal best is saved on this device.</p></div>
       <div class="arcade-shell">
         <div class="arcade-header"><div class="arcade-brand"><span class="arcade-led"></span> <span id="arcade-game-title">DINO RUN / ENDLESS MODE</span> <span class="arcade-build">BUILD 001</span></div><span id="dino-state">READY?</span></div>
@@ -93,12 +93,12 @@
       </div>
     </section>
 
-    <section class="build-log section-wrap" id="build-log">
+    <section class="build-log section-wrap chapter-section" id="build-log" data-theme="red">
       <div class="section-heading" data-reveal><div><p class="section-index">04 / BUILD LOG</p><h2>Notes from<br>the process<span class="accent-dot">.</span></h2></div><p class="section-note">Development notes for Pauze projects, starting with Pauze Pulse.</p></div>
       <article class="build-note" id="pauzepulse-build" data-reveal><div class="build-note-heading"><span>BUILD NOTE / 001</span><span>PAUZE PULSE</span></div><h3>One phone. Multiple players. No internet required.</h3><p>Pauze Pulse is being developed as an offline-first Android arcade. The focus is on responsive touch controls, clear player modes, locally saved results, and mini-games that feel distinct rather than reskinned copies.</p><div class="build-note-tags"><span>KOTLIN</span><span>JETPACK COMPOSE</span><span>LOCAL STATE</span><span>GAMEPLAY SYSTEMS</span></div><a class="text-link" href="https://github.com/PauzeDevs" target="_blank" rel="noreferrer">FOLLOW DEVELOPMENT <b>↗</b></a></article>
     </section>
 
-    <section class="activity-section section-wrap" id="activity">
+    <section class="activity-section section-wrap chapter-section" id="activity" data-theme="blue">
       <div class="section-heading" data-reveal><div><p class="section-index">05 / CURRENTLY ONLINE</p><h2>Live status<span class="accent-dot">.</span></h2></div><p class="section-note">Live GitHub activity and Discord presence, including the current Spotify track when Discord shares it.</p></div>
       <div class="activity-grid">
         <article class="presence-card github-presence" data-reveal><div class="presence-card-top"><span>GITHUB / ACTIVITY</span><a href="https://github.com/PauzeDevs" target="_blank" rel="noreferrer">PROFILE ↗</a></div><div class="github-card-title"><span class="github-symbol">⌘</span><div><h3>Code in progress</h3><p id="github-feed-state">Connecting to GitHub activity…</p></div></div><ul id="github-event-list"><li>Loading recent public activity…</li></ul><a class="contribution-graph-link" href="https://github.com/PauzeDevs" target="_blank" rel="noreferrer" aria-label="View personal GitHub contribution activity"><span class="contribution-graph-caption"><span>PERSONAL GITHUB / CONTRIBUTIONS</span><span id="contribution-graph-total">LAST YEAR</span></span><div class="contribution-graph-image" id="contribution-graph-display" role="img" aria-label="Loading GitHub contribution calendar" hidden></div><span class="contribution-graph-fallback contribution-graph-link-label" role="status" aria-live="polite">Loading live contribution calendar…</span><span class="contribution-graph-profile-link">OPEN FULL PROFILE <b aria-hidden="true">↗</b></span></a></article>
@@ -107,7 +107,7 @@
     </section>
 
     
-    <section class="webdev-section section-wrap" id="web-development" aria-labelledby="webdev-title">
+    <section class="webdev-section section-wrap chapter-section" id="web-development" data-theme="cream" aria-labelledby="webdev-title">
       <div class="section-heading" data-reveal>
         <div><p class="section-index">06 / WEBSITE DEVELOPMENT</p><h2 id="webdev-title">Websites<br>by Pauze<span class="accent-dot">.</span></h2></div>
         <p class="section-note">Website design and development for businesses, creators, and personal projects. Configure pages and features below to get an indicative estimate.</p>
@@ -167,7 +167,7 @@
     </section>
 
 
-    <section class="support-section section-wrap" id="support" data-reveal>
+    <section class="support-section section-wrap chapter-section" id="support" data-reveal data-theme="red">
       <div class="support-copy">
         <p class="section-index">07 / SUPPORT PAUZE</p>
         <h2>Fuel the<br><span>next build.</span></h2>
@@ -190,7 +190,7 @@
         <p class="support-footnote">UPI ID: <strong>prodbyaarav@fam</strong> · Payments are made directly through your UPI app. This website cannot verify whether a payment was completed.</p>
       </div>
     </section>
-<section class="contact section-wrap" id="contact" data-reveal><p class="section-index">08 / CONTACT PAUZE</p><h2>Website, app,<br><span>or Discord tool?</span></h2><div class="contact-bottom"><p>For website, Android, Discord bot, and automation enquiries, send me an email.</p><a class="button button-primary contact-button" href="mailto:githubpauze@gmail.com">Get in touch <span>↗</span></a></div>
+<section class="contact section-wrap chapter-section" id="contact" data-reveal data-theme="blue"><p class="section-index">08 / CONTACT PAUZE</p><h2>Website, app,<br><span>or Discord tool?</span></h2><div class="contact-bottom"><p>For website, Android, Discord bot, and automation enquiries, send me an email.</p><a class="button button-primary contact-button" href="mailto:githubpauze@gmail.com">Get in touch <span>↗</span></a></div>
       <div class="contact-hub" aria-label="Contact and social links">
         <a class="contact-link-card" href="https://github.com/PauzeDevs" target="_blank" rel="noreferrer"><span class="contact-link-kicker">PERSONAL PROFILE</span><strong>GitHub <span aria-hidden="true">↗</span></strong><span class="contact-link-detail">Personal projects and contributions</span></a>
         <a class="contact-link-card" href="https://github.com/PauzeDevs" target="_blank" rel="noreferrer"><span class="contact-link-kicker">DEVELOPER SPACE</span><strong>PauzeDevs <span aria-hidden="true">↗</span></strong><span class="contact-link-detail">Projects and experiments</span></a>
