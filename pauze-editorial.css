@@ -319,3 +319,134 @@ body{background:#ece8dc;color:#17376f}
   .hero>.hero-stage{top:70px;height:calc(100svh - 70px);min-height:420px}
   .hero>.hero-foot{right:18px;bottom:20px;left:18px}
 }
+
+
+/* Mobile polish: restore deliberate spacing inside the build note. */
+.build-note{
+  box-sizing:border-box;
+  min-width:0;
+  padding:clamp(22px,3.2vw,40px);
+}
+.build-note-heading{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px 18px;
+  padding:0 0 16px;
+  border-bottom:1px solid var(--editorial-line);
+}
+.build-note h3{
+  margin:clamp(28px,4vw,44px) 0 18px;
+  overflow-wrap:normal;
+  hyphens:auto;
+}
+.build-note p{max-width:760px;margin:0}
+.build-note-tags{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin:22px 0;
+}
+.build-note-tags span{
+  display:inline-flex;
+  max-width:100%;
+  padding:5px 9px;
+  border:1px solid var(--editorial-line);
+  border-radius:999px;
+  background:transparent;
+  color:var(--editorial-ink);
+  font:500 9px/1.4 "DM Mono",monospace;
+  overflow-wrap:anywhere;
+}
+.build-note .text-link{margin-top:8px}
+.webdev-section{scroll-margin-top:110px}
+.webdev-service-card{
+  box-sizing:border-box;
+  min-width:0;
+  padding:clamp(20px,2.4vw,30px);
+  border:1px solid rgba(23,55,111,.24);
+  border-radius:0;
+  background:transparent;
+  color:#17376f;
+  box-shadow:none;
+  transition:background-color .25s ease,border-color .25s ease,transform .25s ease;
+}
+.webdev-service-card:hover{
+  transform:translateY(-3px);
+  border-color:rgba(23,55,111,.55);
+  background:rgba(23,55,111,.045);
+}
+.webdev-card-index{
+  color:#52678a;
+  font:500 10px/1.5 "DM Mono",monospace;
+  letter-spacing:.07em;
+}
+.webdev-service-symbol{
+  width:44px;
+  height:44px;
+  margin:26px 0 20px;
+  border:1px solid rgba(23,55,111,.25);
+  border-radius:0;
+  color:#17376f;
+}
+.webdev-service-card h3{
+  margin:0 0 12px;
+  color:#17376f;
+  font:850 clamp(28px,3vw,40px)/.98 "Archivo",Arial,sans-serif;
+  font-style:italic;
+  letter-spacing:-.065em;
+}
+.webdev-service-card p{
+  color:#52678a;
+  font:400 15px/1.75 "DM Sans",Arial,sans-serif;
+}
+.webdev-service-card>strong{
+  display:block;
+  margin-top:24px;
+  color:#17376f;
+  font:700 clamp(20px,2.1vw,27px)/1.25 "DM Sans",Arial,sans-serif;
+}
+.webdev-service-card>strong small{
+  display:block;
+  margin-top:5px;
+  color:#71809a;
+  font:400 12px/1.4 "DM Sans",Arial,sans-serif;
+}
+.webdev-estimator{
+  border:1px solid rgba(23,55,111,.24);
+  border-radius:0;
+  background:rgba(23,55,111,.035);
+  color:#17376f;
+  box-shadow:none;
+}
+.webdev-estimator-copy h3,
+.webdev-estimate-output output{color:#17376f}
+.webdev-estimator-copy p,
+.webdev-estimate-summary,
+.webdev-estimate-note,
+.webdev-estimate-label{color:#52678a}
+.webdev-estimator-form label,
+.webdev-features legend{color:#17376f}
+.webdev-estimator-form select,
+.webdev-estimator-form input:not([type=checkbox]){
+  border-color:rgba(23,55,111,.28);
+  border-radius:0;
+  background:transparent;
+  color:#17376f;
+}
+.webdev-check{border-color:rgba(23,55,111,.2)}
+.webdev-check strong,.webdev-check b{color:#17376f}
+.webdev-check small{color:#52678a}
+@media(max-width:680px){
+  .build-note{padding:20px 18px 22px}
+  .build-note-heading{font-size:9px}
+  .build-note h3{margin:28px 0 16px;font-size:clamp(29px,8.2vw,38px);line-height:1.04}
+  .build-note p{font-size:14px;line-height:1.8}
+  .build-note-tags{gap:7px;margin:20px 0}
+  .build-note-tags span{font-size:8px;padding:5px 7px}
+  .webdev-section{scroll-margin-top:88px}
+  .webdev-intro-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+  .webdev-service-card{padding:22px}
+  .webdev-service-symbol{margin:20px 0 16px}
+}
