@@ -77,7 +77,7 @@
     });
     const first = endPositions[0];
     const last = endPositions[endPositions.length-1];
-    const centre = (first+last)/2;
+    const centre = (first+last+letterWidths[letterWidths.length-1])/2;
     startPositions = endPositions.map(position => centre+(position-centre)*.62);
     updateScroll();
   };
