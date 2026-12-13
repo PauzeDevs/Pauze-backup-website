@@ -95,7 +95,9 @@
         const local = clamp((progress-lag)/(1-lag));
         const eased = easeInOut(local);
         const x = startPositions[index]+(endPositions[index]-startPositions[index])*eased;
+        const width = 70+(125-70)*eased;
         letter.style.setProperty("--letter-x",x+"px");
+        letter.style.setProperty("--letter-width",String(width));
       });
     }
   };
