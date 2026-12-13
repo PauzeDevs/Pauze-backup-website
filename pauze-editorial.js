@@ -1,4 +1,5 @@
 (() => {
+  document.documentElement.classList.add("editorial-js");
   const header = document.querySelector(".site-header");
   const toggle = header && header.querySelector(".menu-toggle");
   const mobilePanel = header && header.querySelector(".mobile-nav-panel");
@@ -64,6 +65,7 @@
   const measureWord = () => {
     if (!title || !letters.length) return;
     const width = title.clientWidth;
+    letters.forEach(letter => letter.style.setProperty("--letter-width","125"));
     const letterWidths = letters.map(letter => letter.getBoundingClientRect().width);
     const totalLetters = letterWidths.reduce((sum,value) => sum+value,0);
     const gap = letters.length > 1 ? Math.max(0,(width-totalLetters)/(letters.length-1)) : 0;
