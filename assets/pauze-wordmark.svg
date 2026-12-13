@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 180" role="img" aria-labelledby="title">
+  <title id="title">PAUZE</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@1,62..125,400..900&amp;display=swap');
+    text{font-family:'Archivo','Arial Black',Arial,sans-serif;font-style:italic;font-weight:900;letter-spacing:-12px}
+  </style>
+  <text x="360" y="137" text-anchor="middle" font-size="150" fill="#f4f0e6" textLength="630" lengthAdjust="spacingAndGlyphs">PAUZE</text>
+</svg>
