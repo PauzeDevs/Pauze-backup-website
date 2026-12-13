@@ -70,22 +70,22 @@
   const measureWord = () => {
     if (!title || !letters.length) return;
     const width = title.clientWidth;
+    letters.forEach(letter => letter.style.setProperty("--letter-width","70"));
+    const narrowWidths = letters.map(letter => letter.getBoundingClientRect().width);
     letters.forEach(letter => letter.style.setProperty("--letter-width","125"));
-    const letterWidths = letters.map(letter => letter.getBoundingClientRect().width);
-    const totalLetters = letterWidths.reduce((sum,value) => sum+value,0);
-    const fit = Math.min(1,width/Math.max(1,totalLetters));
-    const fittedWidths = letterWidths.map(value => value*fit);
-    const gap = letters.length > 1 ? Math.max(0,(width-fittedWidths.reduce((sum,value)=>sum+value,0))/(letters.length-1)) : 0;
+    const wideWidths = letters.map(letter => letter.getBoundingClientRect().width);
+    const totalWide = wideWidths.reduce((sum,value) => sum+value,0);
+    const gap = letters.length > 1 ? Math.max(0,(width-totalWide)/(letters.length-1)) : 0;
     let cursor = 0;
-    endPositions = fittedWidths.map(letterWidth => {
+    endPositions = wideWidths.map(letterWidth => {
       const position = cursor;
       cursor += letterWidth+gap;
       return position;
     });
     const centre = width/2;
     startPositions = endPositions.map((position,index) => {
-      const letterCentre = position+fittedWidths[index]/2;
-      return centre+(letterCentre-centre)*.65-fittedWidths[index]/2;
+      const narrowCentre = centre+((position+wideWidths[index]/2)-centre)*.65;
+      return narrowCentre-narrowWidths[index]/2;
     });
     updateScroll();
   };
