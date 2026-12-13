@@ -43,6 +43,7 @@ jobs:
           const assets = [
             ...[...html.matchAll(/<link[^>]+href=["']([^"']+\.css(?:\?[^"']*)?)["']/g)].map((match) => match[1]),
             ...[...html.matchAll(/<script[^>]+src=["']([^"']+\.js(?:\?[^"']*)?)["']/g)].map((match) => match[1]),
+            ...[...html.matchAll(/<img[^>]+src=["']([^"']+)["']/g)].map((match) => match[1]),
             '/arcade.js'
           ].filter((asset) => !/^https?:\/\//i.test(asset));
 
@@ -51,7 +52,7 @@ jobs:
             return !existsSync(resolve(pathname));
           });
 
-          const requiredIds = ['work', 'about', 'arcade', 'build-log', 'activity', 'web-development', 'support', 'contact'];
+          const requiredIds = ['hero', 'work', 'about', 'arcade', 'build-log', 'activity', 'web-development', 'support', 'contact'];
           const missingSections = requiredIds.filter((id) => !ids.includes(id));
 
           if (duplicates.length || missingAnchors.length || missingAssets.length || missingSections.length) {
