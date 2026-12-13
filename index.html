@@ -15,21 +15,24 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700&family=Sora:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700&family=Sora:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap"></noscript>
   <link rel="stylesheet" href="apple-style.css?v=20261031-support-payment">
+  <link rel="stylesheet" href="pauze-editorial.css?v=1">
 </head>
 <body class="pauze-world">
   <a class="skip-link" href="#top">Skip to content</a>
-  <div class="noise" aria-hidden="true"></div>
-  <canvas id="pauze-world" aria-hidden="true"></canvas>
-  <div class="world-grain" aria-hidden="true"></div>
-  <header class="site-header">
-    <a class="wordmark" href="#top" aria-label="PAUZE home">PAUZE</a>
-    <nav class="desktop-nav" id="primary-navigation" aria-label="Main navigation">
-      <a href="/projects/">Projects <span>01</span></a><a href="/about/">About <span>02</span></a><a href="/arcade/">Arcade <span>03</span></a><a href="/build/">Build log <span>04</span></a><a href="/activity/">Live <span>05</span></a><a href="/websites/">Websites <span>06</span></a><a href="/support/">Support <span>07</span></a><a href="/contact/">Contact <span>08</span></a>
-    </nav>
-    <button class="command-trigger" type="button" aria-haspopup="dialog" aria-controls="command-palette"><span class="command-trigger-label">Quick actions</span><kbd>⌘ K</kbd></button>
-    <a class="availability" href="/contact/"><i class="status-dot"></i> OPEN TO IDEAS</a>
-    <button class="menu-toggle" type="button" aria-label="Open menu" aria-controls="primary-navigation" aria-expanded="false"><span></span><span></span></button>
-  </header>
+<header class="site-header">
+  <div class="nav-side nav-left"><nav class="nav-cluster" aria-label="Main navigation, first group">
+    <a href="#work">Projects</a><a href="#about">About</a><a href="#build-log">Build log</a><a href="#activity">Live</a>
+  </nav></div>
+  <a class="wordmark" href="#top" aria-label="PAUZE home">PAUZE</a>
+  <div class="nav-side nav-right"><nav class="nav-cluster" aria-label="Main navigation, second group">
+    <a href="#arcade">Arcade</a><a href="#web-development">Websites</a><a href="#support">Support</a><a href="#contact">Contact</a>
+  </nav></div>
+  <button class="menu-toggle" type="button" aria-label="Open menu" aria-controls="mobile-navigation" aria-expanded="false"><span></span><span></span></button>
+  <nav class="mobile-nav-panel" id="mobile-navigation" aria-label="Mobile navigation">
+    <a href="#work">Projects</a><a href="#about">About</a><a href="#arcade">Arcade</a><a href="#build-log">Build log</a><a href="#activity">Live</a><a href="#web-development">Websites</a><a href="#support">Support</a><a href="#contact">Contact</a>
+  </nav>
+</header>
+<div class="scroll-progress" aria-hidden="true"><span></span></div>
 
   <dialog class="command-palette" id="command-palette" aria-labelledby="command-palette-title">
     <div class="command-palette-head"><div><p class="section-index">PAUZE / QUICK NAVIGATION</p><h2 id="command-palette-title">Where to?</h2></div><button type="button" class="command-close" data-command-close aria-label="Close command palette">×</button></div>
@@ -52,24 +55,15 @@
     <div class="command-palette-foot"><span>OPEN WITH <kbd>⌘ K</kbd> / <kbd>CTRL K</kbd></span><span>ESC TO CLOSE</span></div>
   </dialog>
   <main id="top" tabindex="-1">
-    <section class="hero section-wrap" data-reveal>
-      <div class="hero-topline"><span>INDEPENDENT DEVELOPER</span><span>INDIA <b>↗</b> <time id="india-time">--:--:--</time> <small id="india-date">Loading date…</small></span></div>
-      <div class="hero-layout">
-        <div class="hero-copy">
-          <p class="eyebrow"><i></i> WEB DEVELOPMENT / ANDROID / DISCORD TOOLS</p>
-          <h1>hey, i’m<br><span>Pauze<span class="hero-period">.</span></span></h1>
-          <p class="hero-description">I build websites, Android apps, Discord bots, and developer tools under PauzeDevs.</p>
-          <nav class="hero-actions hero-links" aria-label="Explore the site"><a href="/projects/"><span>01</span> PROJECTS <b>▶</b></a><a href="/about/"><span>02</span> ABOUT <b>▶</b></a><a href="/arcade/"><span>03</span> ARCADE <b>▶</b></a><a href="/build/"><span>04</span> BUILD LOG <b>▶</b></a><a href="/activity/"><span>05</span> LIVE STATUS <b>▶</b></a><a href="/websites/"><span>06</span> WEBSITES <b>▶</b></a><a href="/contact/"><span>07</span> CONTACT <b>▶</b></a></nav>
-        </div>
-        <div class="hero-art" aria-label="PAUZE design mark">
-          <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-cross cross-one"></div><div class="art-cross cross-two"></div>
-          <div class="art-core"><span>P</span><i>/</i><span>Z</span></div>
-          <div class="art-tag tag-top">PAUZEDEVS / INDEPENDENT DEVELOPMENT</div><div class="art-tag tag-bottom">PAUZE <span>© 2026</span></div>
-          <span class="art-coordinate">26°51' N<br>80°56' E</span>
-        </div>
-      </div>
-      <div class="hero-bottomline"><span>WEB · ANDROID · AUTOMATION</span><span>SCROLL TO EXPLORE <b>↓</b></span><span>CONTACT / githubpauze@gmail.com <i></i></span></div>
-    </section>
+    <section class="hero section-wrap" id="top" aria-labelledby="hero-title">
+  <div class="hero-overline"><span>INDEPENDENT DEVELOPER / INDIA</span><time id="india-time">--:--:--</time></div>
+  <div class="hero-stage">
+    <p class="hero-index">PAUZEDEVS / INDEPENDENT DEVELOPMENT</p>
+    <h1 class="hero-title" id="hero-title">PAUZE<span>.</span></h1>
+    <p class="hero-description">I build websites, Android apps, Discord tools, and independent software through PauzeDevs.</p>
+  </div>
+  <div class="hero-foot"><span>WEB / ANDROID / AUTOMATION</span><span>SCROLL TO EXPLORE ↓</span><a href="mailto:githubpauze@gmail.com">githubpauze@gmail.com ↗</a></div>
+</section>
 
     <section class="work section-wrap" id="work">
       <div class="section-heading" data-reveal><div><p class="section-index">01 / SELECTED WORK</p><h2>My<br>projects<span class="accent-dot">.</span></h2></div><p class="section-note">Projects from PauzeDevs, including Pauze Weather, Pauze Pulse, Pauze Control, and open-source experiments.</p></div>
@@ -225,7 +219,8 @@
     </section>
   </main>
   <footer class="site-footer section-wrap"><a class="wordmark" href="#top">PAUZE</a><span>WEB / ANDROID / DISCORD</span><div class="footer-links"><a href="https://github.com/PauzeDevs?tab=repositories" target="_blank" rel="noreferrer">GITHUB ↗</a><a href="#top">BACK TO TOP ↑</a></div><small>© <span id="year"></span> PAUZE / PAUZEDEVS.</small></footer>
-  <script type="module" src="world.js?v=4"></script>
+
   <script src="script.js?v=20261031-performance-2" defer></script>
+  <script src="pauze-editorial.js?v=1" defer></script>
 </body>
 </html>
