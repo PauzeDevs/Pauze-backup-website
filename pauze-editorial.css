@@ -308,3 +308,14 @@ body{background:#ece8dc;color:#17376f}
   .chapter-section::before{animation:none;clip-path:polygon(0 0,100% 0,100% 70%,75% 74%,50% 70%,25% 74%,0 70%)}
   .section-heading h2,.about-heading h2,.support-copy h2,.contact h2{clip-path:none!important;transform:none!important}
 }
+
+/* Keep the hero's pinned stage and corner labels above the section transition layer. */
+.hero::before{display:none}
+.hero>.hero-overline{position:absolute;top:24px;right:max(28px,calc((100vw - 1380px)/2));left:max(28px,calc((100vw - 1380px)/2));width:auto;z-index:2}
+.hero>.hero-stage{position:sticky;top:88px;z-index:1;height:calc(100svh - 88px);min-height:480px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.hero>.hero-foot{position:absolute;right:max(28px,calc((100vw - 1380px)/2));bottom:24px;left:max(28px,calc((100vw - 1380px)/2));width:auto;z-index:2}
+@media(max-width:680px){
+  .hero>.hero-overline{top:20px;right:18px;left:18px}
+  .hero>.hero-stage{top:70px;height:calc(100svh - 70px);min-height:420px}
+  .hero>.hero-foot{right:18px;bottom:20px;left:18px}
+}
